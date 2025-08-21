@@ -1,0 +1,31 @@
+import numpy as np
+import pandas as pd
+
+
+def main():
+    student_df = pd.DataFrame(
+        {
+            "student_id": range(1, 6),
+            "student_name": ["name1", "name2", "name3", "name4", "name5"],
+            "cgpa": np.random.uniform(5, 10, 5),
+            "contact": np.random.randint(1111111111, 9999999999, 5, dtype=np.int64),
+            "skills": ["skill1", "skill2", "skill3", "skill4", "skill5"],
+            "stream": ["stream1", "stream2", "stream3", "stream4", "stream5"],
+            "department_id": [1, 2, 3, 4, 5],
+        }
+    )
+
+    department_df = pd.DataFrame(
+        {
+            "department_id": [1, 1, 3, 2, 5],
+            "department_name": ["dept1", "dept1", "dept3", "dept2", "dept5"],
+            "hod": ["hod1", "hod2", "hod3", "hod2", "hod5"],
+        }
+    )
+
+    combined_df = pd.merge(student_df, department_df, how="inner", on="department_id")
+    print(combined_df)
+
+
+if __name__ == "__main__":
+    main()
