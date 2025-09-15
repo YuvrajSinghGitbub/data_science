@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 
-def main():
+def thing() -> None:
     student_df = pd.DataFrame(
         {
             "student_id": range(1, 6),
@@ -23,8 +23,20 @@ def main():
         }
     )
 
-    combined_df = pd.merge(student_df, department_df, how="inner", on="department_id")
-    print(combined_df)
+    # combined_df = pd.merge(student_df, department_df, how="outer", on="department_id")
+
+    combined_df1 = student_df.join(
+        department_df.set_index("department_id"), how="outer"
+    )
+
+    # print(combined_df)
+    print(combined_df1)
+
+    # print(student_df.groupby("cgpa"))
+
+
+def main():
+    thing()
 
 
 if __name__ == "__main__":
